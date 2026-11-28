@@ -11,6 +11,19 @@ using namespace Eigen;
 
 const double PI = 3.14159265358979323846;
 
+double normalize_angle(double angle) {
+    while (angle > 180.0) angle -= 360.0;
+    while (angle <= -180.0) angle += 360.0;
+    return angle;
+}
+
+double normalize_beta(double angle) {
+    angle = normalize_angle(angle);
+    if (angle > 90.0) angle -= 180.0;
+    if (angle < -90.0) angle += 180.0;
+    return angle;
+}
+
 struct DataPoint {
     Vector3d a, b;
 };
@@ -151,9 +164,9 @@ void gaussNewton(const vector<DataPoint>& data, Vector3d phi, const string& name
         }
     }
     
-    cout << "Result (degrees): alpha = " << phi(0)*180.0/PI 
-         << ", beta = " << phi(1)*180.0/PI 
-         << ", gamma = " << phi(2)*180.0/PI << endl;
+    cout << "Result (normalized degrees): alpha = " << normalize_angle(phi(0)*180.0/PI) 
+         << ", beta = " << normalize_beta(phi(1)*180.0/PI) 
+         << ", gamma = " << normalize_angle(phi(2)*180.0/PI) << endl;
 }
 
 void levenbergMarquardt(const vector<DataPoint>& data, Vector3d phi, const string& name) {
@@ -207,9 +220,9 @@ void levenbergMarquardt(const vector<DataPoint>& data, Vector3d phi, const strin
         }
     }
     
-    cout << "Result (degrees): alpha = " << phi(0)*180.0/PI 
-         << ", beta = " << phi(1)*180.0/PI 
-         << ", gamma = " << phi(2)*180.0/PI << endl;
+    cout << "Result (normalized degrees): alpha = " << normalize_angle(phi(0)*180.0/PI) 
+         << ", beta = " << normalize_beta(phi(1)*180.0/PI) 
+         << ", gamma = " << normalize_angle(phi(2)*180.0/PI) << endl;
 }
 
 int main() {
@@ -228,7 +241,7 @@ int main() {
     gaussNewton(dataA, phi0_A, "A");
     levenbergMarquardt(dataA, phi0_A, "A");
 
-    cout << "\nSET B (Gimbal lock)" << endl;
+    cout << "\nSET B" << endl;
     gaussNewton(dataB, phi0_B, "B");
     levenbergMarquardt(dataB, phi0_B, "B");
 

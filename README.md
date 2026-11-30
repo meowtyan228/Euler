@@ -88,7 +88,7 @@
       i =  3   col0 = -7.640000e-02   col2 = -7.640000e-02
       i =  4   col0 = -8.322000e-01   col2 = -8.322000e-01
       i =  5   col0 =  5.095755e-17   col2 = -0.000000e+00
-      max|col0 - col2| = 6.06e-17   (это ноль)
+      max|col0 - col2| = 6.06e-17 
       cond(JᵀJ)        = 1e+15
 
     Normal point : phi = (0, 0, 0)
